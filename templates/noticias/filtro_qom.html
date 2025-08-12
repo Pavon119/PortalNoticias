@@ -1,0 +1,32 @@
+{% extends 'index.html' %}
+
+{% block contenido_cuerpo %}
+    <h1>Noticias QOM</h1>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div>
+        Ordenar por :
+        <a href="{% url 'noticias:filtro_qom' %}?orden=dsc"class="btn-borrar">Nuevas Noticias</a>
+        <a href="{% url 'noticias:filtro_qom' %}?orden=asc"class= "btn-modificar">Antiguas Noticias</a>
+    </div>
+   <div class="contenedor-articulos">
+{% for articulo in articulos %}
+    <div class="articulo">
+        <h2 class="titulo">{{ articulo.titulo }}</h2>
+        <a href="{% url 'noticias:path_detalle_articulo' articulo.pk %}">
+            <img src="{{ articulo.imagen.url }}" alt="{{ articulo.titulo }}" width="300" height="300">
+        </a>
+<div class="opciones">
+            {% if user.is_staff %}
+                <a href="{% url 'noticias:path_borrar_articulo' articulo.pk %}" class="btn-borrar">Borrar</a>
+                <a href="{% url 'noticias:path_modificar_articulo' articulo.pk %}" class="btn-modificar">Modificar</a>
+            {% endif %}  
+        </div>
+    </div>
+{% endfor %}
+</div>
+{% endblock contenido_cuerpo %}

@@ -1,0 +1,22 @@
+{% extends 'index.html' %}
+
+{% block contenido_cuerpo %}
+    <p>
+        <h1>Productos ordenados</h1>
+        <div>ORDENAR
+            <a href="{% url 'noticias:path_ordenar_noticias' %}?orden=dsc">Nuevas Noticias</a>
+            <a href="{% url 'noticias:path_ordenar_noticias' %}?orden=asc">Antiguas Noticias</a>
+        </div>
+        
+        {% for p in articulos %}
+            <ul class="ul-articulo" >
+                <li>{{p.titulo}}</li>
+                <li><a href="{% url 'noticias:path_d
+etalle_articulo' p.pk %}">Detalle</a></li>
+                <li><img src="{{p.imagen.url}}" width="300" height="300"></li>
+                <li><a href="{% url 'noticias:path_borrar_articulo' p.pk %}">Borrar</a></li>
+                <li><a href="{% url 'noticias:path_modificar_articulo' p.pk %}">Modificar</a></li>
+            </ul>
+        {% endfor %}
+    </p>
+{% endblock contenido_cuerpo %}
